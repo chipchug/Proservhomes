@@ -119,7 +119,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 <nav class="site-nav" aria-label="Main navigation">
   <div class="wrap nav-inner">
     <a href="/" class="nav-logo" aria-label="ProServ Homes home">
-      <img src="/assets/logo-white.png" alt="ProServ Homes" id="nav-logo-img">
+      <img src="/assets/logo-white.png" alt="ProServ Homes">
     </a>
     <div class="nav-cta">
       <a href="tel:+17323858683" class="btn btn-ghost nav-phone" aria-label="Call ProServ Homes">
@@ -423,7 +423,6 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 </footer>
 
 <script>
-(function(){var img=document.getElementById('nav-logo-img');if(!img)return;function updateLogo(){var dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&window.matchMedia('(prefers-color-scheme:dark)').matches);img.style.filter=dark?'brightness(0) invert(1)':'none';}updateLogo();window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',updateLogo);})();
 var btn=document.getElementById('menuBtn'),drawer=document.getElementById('navDrawer');
 if(btn&&drawer){btn.addEventListener('click',function(){var open=!drawer.hidden;drawer.hidden=open;btn.setAttribute('aria-expanded',String(!open));});}
 document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){var item=q.closest('.faq-item');var open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false');});if(!open){item.classList.add('open');q.setAttribute('aria-expanded','true');}});});
