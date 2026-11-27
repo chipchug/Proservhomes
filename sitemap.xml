@@ -5,20 +5,24 @@
   <url><loc>https://proservhomes.co/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://proservhomes.co/about/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://proservhomes.co/service-area/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/commercial/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/homeowner/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://proservhomes.co/contractor/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- Service pages -->
   <url><loc>https://proservhomes.co/gutter-cleaning/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://proservhomes.co/pressure-washing/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://proservhomes.co/snow-removal/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://proservhomes.co/fence-installation/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://proservhomes.co/dryer-vent-cleaning/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://proservhomes.co/christmas-lights/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://proservhomes.co/snow-removal/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://proservhomes.co/concrete-pavers/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <!-- Gutter cleaning — location pages -->
   <url><loc>https://proservhomes.co/gutter-cleaning-toms-river/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://proservhomes.co/gutter-cleaning-brick/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://proservhomes.co/gutter-cleaning-lakewood/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/gutter-cleaning-jackson/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://proservhomes.co/gutter-cleaning-howell/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://proservhomes.co/gutter-cleaning-point-pleasant/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://proservhomes.co/gutter-cleaning-freehold/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -43,13 +47,63 @@
   <!-- Pressure washing — location pages -->
   <url><loc>https://proservhomes.co/pressure-washing-toms-river/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://proservhomes.co/pressure-washing-brick/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://proservhomes.co/pressure-washing-jackson/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-jackson/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://proservhomes.co/pressure-washing-lakewood/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-howell/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-freehold/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-barnegat/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-manahawkin/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-manchester/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-point-pleasant/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-tinton-falls/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/pressure-washing-wall/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
-  <url>
-    <loc>https://proservhomes.co/commercial/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <!-- Lawn care — location pages -->
+  <url><loc>https://proservhomes.co/lawn-care-jackson/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-brick/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-rumson/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-middletown/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-red-bank/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-holmdel/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-colts-neck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-marlboro/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-manalapan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-shrewsbury/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-fair-haven/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-atlantic-highlands/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-spring-lake/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-sea-girt/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-manasquan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-bay-head/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-lavallette/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-surf-city/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-ship-bottom/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-barnegat-light/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-harvey-cedars/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/lawn-care-loveladies/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Landscaping — location pages -->
+  <url><loc>https://proservhomes.co/landscaping-jackson/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-brick/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-rumson/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-middletown/</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-red-bank/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-holmdel/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-colts-neck/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-marlboro/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-manalapan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-shrewsbury/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-fair-haven/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-atlantic-highlands/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-spring-lake/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-sea-girt/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-manasquan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-bay-head/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-lavallette/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-surf-city/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-ship-bottom/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-barnegat-light/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-harvey-cedars/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://proservhomes.co/landscaping-loveladies/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
 </urlset>
