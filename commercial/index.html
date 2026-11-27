@@ -281,8 +281,8 @@ img { max-width:100%; display:block; }
     grid-template-columns: repeat(6, 1fr);
   }
   .services-grid .service-card { grid-column: span 2; }
-  .services-grid .service-card:nth-child(4) { grid-column: 2 / 4; }
-  .services-grid .service-card:nth-child(5) { grid-column: 4 / 6; }
+  .services-grid .service-card:nth-child(4) { grid-column: span 3; }
+  .services-grid .service-card:nth-child(5) { grid-column: span 3; }
 }
 @media (max-width: 540px) {
   .services-grid { grid-template-columns: 1fr; }
