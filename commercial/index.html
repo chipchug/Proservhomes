@@ -441,8 +441,34 @@ img { max-width:100%; display:block; }
 
 /* ── FOOTER (global) ── */
 .site-footer{background:#1a1a1a;border-top:1px solid rgba(255,255,255,.08);padding:56px max(20px,env(safe-area-inset-left,0px)) calc(40px + env(safe-area-inset-bottom,0px));}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .site-footer{background:#f0efed;border-top-color:rgba(0,0,0,.1);}}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .site-footer{background:#f0efed;border-top-color:rgba(0,0,0,.1);}
+:root:not([data-theme="dark"]) .footer-tagline{color:rgba(0,0,0,.55);}
+:root:not([data-theme="dark"]) .footer-nav-col li a{color:rgba(0,0,0,.55);}
+:root:not([data-theme="dark"]) .footer-nav-col li a:hover{color:rgba(0,0,0,.85);}
+:root:not([data-theme="dark"]) .footer-copy{color:rgba(0,0,0,.45);}
+:root:not([data-theme="dark"]) .footer-legal a{color:rgba(0,0,0,.45);}
+:root:not([data-theme="dark"]) .footer-legal a:hover{color:rgba(0,0,0,.7);}
+:root:not([data-theme="dark"]) .footer-social-label{color:rgba(0,0,0,.4);}
+:root:not([data-theme="dark"]) .footer-social-link{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.12);color:rgba(0,0,0,.65);}
+:root:not([data-theme="dark"]) .footer-social-link:hover{background:rgba(0,0,0,.12);color:rgba(0,0,0,.9);}
+:root:not([data-theme="dark"]) .footer-top{border-bottom-color:rgba(0,0,0,.1);}
+:root:not([data-theme="dark"]) .footer-social{border-top-color:rgba(0,0,0,.1);}
+:root:not([data-theme="dark"]) .footer-logo img{filter:none;}
+:root:not([data-theme="dark"]) .footer-social-link img{filter:brightness(0);}}
 :root[data-theme="light"] .site-footer{background:#f0efed;border-top-color:rgba(0,0,0,.1);}
+:root[data-theme="light"] .footer-tagline{color:rgba(0,0,0,.55);}
+:root[data-theme="light"] .footer-nav-col li a{color:rgba(0,0,0,.55);}
+:root[data-theme="light"] .footer-nav-col li a:hover{color:rgba(0,0,0,.85);}
+:root[data-theme="light"] .footer-copy{color:rgba(0,0,0,.45);}
+:root[data-theme="light"] .footer-legal a{color:rgba(0,0,0,.45);}
+:root[data-theme="light"] .footer-legal a:hover{color:rgba(0,0,0,.7);}
+:root[data-theme="light"] .footer-social-label{color:rgba(0,0,0,.4);}
+:root[data-theme="light"] .footer-social-link{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.12);color:rgba(0,0,0,.65);}
+:root[data-theme="light"] .footer-social-link:hover{background:rgba(0,0,0,.12);color:rgba(0,0,0,.9);}
+:root[data-theme="light"] .footer-top{border-bottom-color:rgba(0,0,0,.1);}
+:root[data-theme="light"] .footer-social{border-top-color:rgba(0,0,0,.1);}
+:root[data-theme="light"] .footer-logo img{filter:none;}
+:root[data-theme="light"] .footer-social-link img{filter:brightness(0);}
 .footer-inner{max-width:min(1080px,92vw);margin:0 auto;}
 .footer-top{display:flex;flex-direction:column;align-items:flex-start;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.07);}
 @media(min-width:580px){.footer-top{flex-direction:row;align-items:flex-start;justify-content:space-between;}}
@@ -466,7 +492,7 @@ img { max-width:100%; display:block; }
 .footer-social-link{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);color:rgba(255,255,255,.65);font-size:12px;font-weight:500;text-decoration:none;transition:background .15s,color .15s;}
 .footer-social-link:hover{background:rgba(255,255,255,.13);color:#fff;}
 .footer-social-link svg{width:14px;height:14px;flex-shrink:0;}
-.footer-social-link img{width:16px;height:16px;flex-shrink:0;object-fit:contain;}
+.footer-social-link img{width:16px;height:16px;flex-shrink:0;object-fit:contain;filter:brightness(0) invert(1);}
 </style>
 
 <style>
@@ -967,7 +993,7 @@ img { max-width:100%; display:block; }
         Trustpilot
       </a>
       <a class="footer-social-link" href="http://www.homeadvisor.com/sm/spProfileDisplay/?spId=165703259&preview=true" target="_blank" rel="noopener">
-        <img src="/icons/homeadvisor.png" alt="HomeAdvisor" width="20" height="20" style="filter:brightness(0) invert(1);opacity:.85;vertical-align:middle;">
+        <img src="/icons/homeadvisor.png" alt="HomeAdvisor" width="20" height="20">
         HomeAdvisor
       </a>
       <a class="footer-social-link" href="https://www.bbb.org/us/nj/jackson/profile/gutter-cleaning/proserv-homes-0221-90243342" target="_blank" rel="noopener">
