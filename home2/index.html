@@ -566,6 +566,7 @@ h2 {
 .how-image-wrap { margin-top:clamp(32px,5vw,56px); }
 .how-image { border-radius:16px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,.22); margin-bottom:28px; }
 .how-image img { width:100%; display:block; aspect-ratio:4/1; object-fit:cover; object-position:center 20%; }
+@media(max-width:700px){ .how-image img { aspect-ratio:16/9; } }
 
 /* SERVICE AREA */
 .area { padding-block:clamp(48px,8vw,88px); }
@@ -945,7 +946,7 @@ h2 {
 .footer-social-link{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);color:rgba(255,255,255,.65);font-size:12px;font-weight:500;text-decoration:none;transition:background .15s,color .15s;}
 .footer-social-link:hover{background:rgba(255,255,255,.13);color:#fff;}
 .footer-social-link svg{width:14px;height:14px;flex-shrink:0;}
-.footer-social-link img{width:16px;height:16px;flex-shrink:0;object-fit:contain;}
+.footer-social-link img{width:16px;height:16px;flex-shrink:0;object-fit:contain;filter:brightness(0) invert(1);}
 
 /* ════════════════════════════════════════
    PRICING ESTIMATOR
@@ -1079,7 +1080,7 @@ h2 {
   gap: 24px;
 }
 @media (max-width:900px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width:580px) { .projects-grid { grid-template-columns: 1fr; } }
+@media (max-width:680px) { .projects-grid { grid-template-columns: 1fr; } }
 
 .project-card {
   background: var(--surface);
@@ -1120,14 +1121,21 @@ h2 {
 .project-card.wide .project-card-top {
   flex: 1;
 }
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .project-card.wide {
+    grid-column: 1 / -1;
     flex-direction: column;
   }
   .project-card.wide .project-photo {
     width: 100%;
+    min-height: unset;
     aspect-ratio: 16/9;
+    align-self: auto;
   }
+  .project-photo { aspect-ratio: 2/1; }
+  .project-card-top { padding: 20px 18px 14px; }
+  .project-card-bottom { padding: 0 18px 18px; }
+  .project-features li:nth-child(n+4) { display: none; }
 }
 
 .project-card-top {
@@ -2970,7 +2978,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         Trustpilot
       </a>
       <a class="footer-social-link" href="http://www.homeadvisor.com/sm/spProfileDisplay/?spId=165703259&preview=true" target="_blank" rel="noopener">
-        <img src="/icons/homeadvisor.png" alt="HomeAdvisor" width="20" height="20" style="filter:brightness(0) invert(1);opacity:.85;vertical-align:middle;">
+        <img src="/icons/homeadvisor.png" alt="HomeAdvisor" width="20" height="20">
         HomeAdvisor
       </a>
       <a class="footer-social-link" href="https://www.bbb.org/us/nj/jackson/profile/gutter-cleaning/proserv-homes-0221-90243342" target="_blank" rel="noopener">
