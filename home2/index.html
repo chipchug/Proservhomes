@@ -1594,18 +1594,172 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="est-tabs">
-      <button type="button" class="est-tab est-active" data-tab="gutters">Gutter Cleaning</button>
-      <button type="button" class="est-tab" data-tab="pressure">Pressure Washing</button>
-      <button type="button" class="est-tab" data-tab="xmas">Christmas Lights</button>
-      <button type="button" class="est-tab" data-tab="dryer">Dryer Vent</button>
+      <button type="button" class="est-tab est-active" data-tab="lawn">Lawn Care</button>
+      <button type="button" class="est-tab" data-tab="landscaping">Landscaping</button>
+      <button type="button" class="est-tab" data-tab="snow">Snow Removal</button>
       <button type="button" class="est-tab" data-tab="fence">Fence Install</button>
       <button type="button" class="est-tab" data-tab="concrete">Concrete</button>
       <button type="button" class="est-tab" data-tab="pavers">Pavers</button>
-      <button type="button" class="est-tab" data-tab="snow">Snow Removal</button>
+      <button type="button" class="est-tab" data-tab="pressure">Pressure Washing</button>
+      <button type="button" class="est-tab" data-tab="gutters">Gutter Cleaning</button>
+      <button type="button" class="est-tab" data-tab="xmas">Christmas Lights</button>
+      <button type="button" class="est-tab" data-tab="dryer">Dryer Vent</button>
+    </div>
+
+        <!-- ── LAWN CARE ── -->
+    <div class="est-panel est-active" id="est-lawn">
+      <div class="est-step">
+        <div class="est-step-label">Lawn size</div>
+        <div class="est-options">
+          <label class="est-opt">
+            <input type="radio" name="lawn-base" value="65,80" checked>
+            <span class="est-opt-inner">
+              <span class="est-opt-title">Small Lawn</span>
+              <span class="est-opt-sub">Up to 5,000 sq ft</span>
+              <span class="est-opt-price">$65&ndash;$80</span>
+            </span>
+          </label>
+          <label class="est-opt">
+            <input type="radio" name="lawn-base" value="80,110">
+            <span class="est-opt-inner">
+              <span class="est-opt-title">Medium Lawn</span>
+              <span class="est-opt-sub">5,000&ndash;10,000 sq ft</span>
+              <span class="est-opt-price">$80&ndash;$110</span>
+            </span>
+          </label>
+          <label class="est-opt">
+            <input type="radio" name="lawn-base" value="110,150">
+            <span class="est-opt-inner">
+              <span class="est-opt-title">Large Lawn</span>
+              <span class="est-opt-sub">10,000&ndash;20,000 sq ft</span>
+              <span class="est-opt-price">$110&ndash;$150</span>
+            </span>
+          </label>
+          <label class="est-opt">
+            <input type="radio" name="lawn-base" value="150,225">
+            <span class="est-opt-inner">
+              <span class="est-opt-title">Estate Lawn</span>
+              <span class="est-opt-sub">20,000+ sq ft &middot; call to confirm</span>
+              <span class="est-opt-price">$150&ndash;$225</span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="est-step">
+        <div class="est-step-label">Add-ons (optional)</div>
+        <div class="est-addon-list">
+          <label class="est-addon">
+            <input type="checkbox" data-low="75" data-high="150" data-name="Leaf cleanup">
+            <span class="est-addon-inner">
+              <span class="est-addon-info">
+                <span class="est-addon-name">Leaf cleanup</span>
+                <span class="est-addon-desc">Blow, rake &amp; bag &mdash; per visit</span>
+              </span>
+              <span class="est-addon-price">+$75&ndash;$150</span>
+            </span>
+          </label>
+          <label class="est-addon">
+            <input type="checkbox" data-low="125" data-high="200" data-name="Core aeration">
+            <span class="est-addon-inner">
+              <span class="est-addon-info">
+                <span class="est-addon-name">Core aeration</span>
+                <span class="est-addon-desc">Once per season &mdash; promotes root growth</span>
+              </span>
+              <span class="est-addon-price">+$125&ndash;$200</span>
+            </span>
+          </label>
+          <label class="est-addon">
+            <input type="checkbox" data-low="150" data-high="300" data-name="Overseeding">
+            <span class="est-addon-inner">
+              <span class="est-addon-info">
+                <span class="est-addon-name">Overseeding</span>
+                <span class="est-addon-desc">Thicken thin areas &mdash; fall recommended</span>
+              </span>
+              <span class="est-addon-price">+$150&ndash;$300</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LANDSCAPING ── -->
+    <div class="est-panel" id="est-landscaping">
+      <div class="est-step">
+        <div class="est-step-label">Project scope</div>
+        <div class="est-options">
+          <label class="est-opt">
+            <input type="radio" name="land-base" value="300,500" checked>
+            <span class="est-opt-inner">
+              <span class="est-opt-title">Mulch &amp; Bed Edging</span>
+              <span class="est-opt-sub">1&ndash;3 beds refreshed</span>
+              <span class="est-opt-price">$300&ndash;$500</span>
+            </span>
+          </label>
+          <label class="est-opt">
+            <input type="radio" name="land-base" value="500,1200">
+            <span class="est-opt-inner">
+              <span class="est-opt-title">Plant Install &amp; Beds</span>
+              <span class="est-opt-sub">Shrubs, ornamentals, groundcover</span>
+              <span class="est-opt-price">$500&ndash;$1,200</span>
+            </span>
+          </label>
+          <label class="est-opt">
+            <input type="radio" name="land-base" value="1200,3000">
+            <span class="est-opt-inner">
+              <span class="est-opt-title">Full Landscape Refresh</span>
+              <span class="est-opt-sub">Design + plants + mulch + edging</span>
+              <span class="est-opt-price">$1,200&ndash;$3,000</span>
+            </span>
+          </label>
+          <label class="est-opt">
+            <input type="radio" name="land-base" value="3000,8000">
+            <span class="est-opt-inner">
+              <span class="est-opt-title">Large Install / Overhaul</span>
+              <span class="est-opt-sub">Major redesign &middot; call to confirm</span>
+              <span class="est-opt-price">$3,000&ndash;$8,000</span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="est-step">
+        <div class="est-step-label">Add-ons (optional)</div>
+        <div class="est-addon-list">
+          <label class="est-addon">
+            <input type="checkbox" data-low="150" data-high="300" data-name="Spring cleanup">
+            <span class="est-addon-inner">
+              <span class="est-addon-info">
+                <span class="est-addon-name">Spring cleanup</span>
+                <span class="est-addon-desc">Debris removal, bed prep, edging</span>
+              </span>
+              <span class="est-addon-price">+$150&ndash;$300</span>
+            </span>
+          </label>
+          <label class="est-addon">
+            <input type="checkbox" data-low="200" data-high="400" data-name="Fall cleanup">
+            <span class="est-addon-inner">
+              <span class="est-addon-info">
+                <span class="est-addon-name">Fall cleanup</span>
+                <span class="est-addon-desc">Leaf removal, bed cutback, final mulch</span>
+              </span>
+              <span class="est-addon-price">+$200&ndash;$400</span>
+            </span>
+          </label>
+          <label class="est-addon">
+            <input type="checkbox" data-low="200" data-high="400" data-name="Seasonal color install">
+            <span class="est-addon-inner">
+              <span class="est-addon-info">
+                <span class="est-addon-name">Seasonal color install</span>
+                <span class="est-addon-desc">Annuals &amp; flowering plants for curb appeal</span>
+              </span>
+              <span class="est-addon-price">+$200&ndash;$400</span>
+            </span>
+          </label>
+        </div>
+      </div>
     </div>
 
     <!-- ── GUTTERS ── -->
-    <div class="est-panel est-active" id="est-gutters">
+    <div class="est-panel" id="est-gutters">
       <div class="est-step">
         <div class="est-step-label">Home size</div>
         <div class="est-options">
@@ -2675,13 +2829,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function() {
   var SERVICE_NAMES = {
-    gutters:  'Gutter Cleaning',
-    pressure: 'Pressure Washing',
-    xmas:     'Christmas Lights',
-    dryer:    'Dryer Vent Cleaning',
-    fence:    'Fence Installation',
-    concrete: 'Concrete Work',
-    pavers:   'Paver Installation'
+    lawn:       'Lawn Care',
+    landscaping:'Landscaping',
+    snow:       'Snow Removal',
+    fence:      'Fence Installation',
+    concrete:   'Concrete Work',
+    pavers:     'Paver Installation',
+    pressure:   'Pressure Washing',
+    gutters:    'Gutter Cleaning',
+    xmas:       'Christmas Lights',
+    dryer:      'Dryer Vent Cleaning'
   };
 
   function switchEst(tab) {
