@@ -45,7 +45,15 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .drawer-links a{color:var(--fg);text-decoration:none;font-size:.95rem;font-weight:500;padding:8px 10px;border-radius:7px;transition:background .15s,color .15s;}
 .drawer-links a:hover{background:var(--bg-alt);color:var(--orange);}
 .hero{padding:72px 0 64px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0d1a0e 0%,#071209 100%);}
-.hero::before{content:'';position:absolute;inset:0;background:url('/assets/hero-lawn-care.jpg') center/cover no-repeat;opacity:.18;}
+.hero-bg{position:absolute;inset:0;}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroSlide 18s infinite;}
+.hero-slide:nth-child(1){animation-delay:0s;}
+.hero-slide:nth-child(2){animation-delay:6s;}
+.hero-slide:nth-child(3){animation-delay:12s;}
+@keyframes heroSlide{0%{opacity:0.4;}27%{opacity:0.4;}33%{opacity:0;}94%{opacity:0;}100%{opacity:0.4;}}
+.photos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px;}
+.photos-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;}
+@media(max-width:600px){.photos-grid{grid-template-columns:1fr;}}
 .hero-inner{position:relative;display:flex;flex-direction:column;gap:24px;max-width:680px;}
 .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(242,99,16,.15);border:1px solid rgba(242,99,16,.3);color:#FF9C6A;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;width:fit-content;}
 .hero h1{font-family:'Barlow',sans-serif;font-weight:900;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;color:#fff;text-wrap:balance;}
@@ -153,6 +161,11 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   </div>
 </div>
 <section class="hero">
+  <div class="hero-bg">
+    <div class="hero-slide" style="background-image:url('/assets/ps-hero-1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('/assets/ps-hero-2.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('/assets/ps-hero-3.jpg')"></div>
+  </div>
   <div class="wrap hero-inner">
     <div class="hero-badge">Jersey Shore Landscaping Specialist · Manasquan, NJ</div>
     <h1>Landscaping Services<br><em>Manasquan, NJ</em></h1>
@@ -216,6 +229,18 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
       <div class="why-card"><h4>💬 Instant Quotes</h4><p>Get a price online in seconds — no waiting for a callback or in-person estimate.</p></div>
       <div class="why-card"><h4>🌿 Plant Knowledge</h4><p>We know which plants, mulch types, and care programs suit each town's conditions.</p></div>
       <div class="why-card"><h4>✅ Satisfaction Guaranteed</h4><p>Not happy? We come back and make it right — no questions asked.</p></div>
+    </div>
+  </div>
+</section>
+<section style="padding:48px 0;background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-h">ProServ Homes in Action</h2>
+    <div class="photos-grid">
+      <img src="/assets/ps-hero-1.jpg" alt="ProServ crew maintaining estate landscape" loading="lazy">
+      <img src="/assets/ps-hero-2.jpg" alt="ProServ crew at stone manor property" loading="lazy">
+      <img src="/assets/ps-hero-3.jpg" alt="ProServ crew mowing and landscaping" loading="lazy">
+      <img src="/assets/ps-hero-4.jpg" alt="ProServ landscaper planting" loading="lazy">
     </div>
   </div>
 </section>

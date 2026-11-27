@@ -111,7 +111,18 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .mf-copy{color:rgba(255,255,255,.25);font-size:12px;}
 @media(max-width:600px){.hero-ctas{flex-direction:column;align-items:flex-start;}.btn-hero,.btn-hero-call{width:100%;justify-content:center;}}
 </style>
-<style>.hero{background:linear-gradient(135deg,#0d1a0e 0%,#071209 100%);}.hero::before{content:'';position:absolute;inset:0;background:url('/assets/hero-lawn-care.jpg') center/cover no-repeat;opacity:.18;}</style>
+<style>
+.hero{background:linear-gradient(135deg,#0d1a0e 0%,#071209 100%);}
+.hero-bg{position:absolute;inset:0;}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroSlide 18s infinite;}
+.hero-slide:nth-child(1){animation-delay:0s;}
+.hero-slide:nth-child(2){animation-delay:6s;}
+.hero-slide:nth-child(3){animation-delay:12s;}
+@keyframes heroSlide{0%{opacity:0.4;}27%{opacity:0.4;}33%{opacity:0;}94%{opacity:0;}100%{opacity:0.4;}}
+.photos-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:32px;}
+.photos-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;}
+@media(max-width:600px){.photos-grid{grid-template-columns:1fr;}}
+</style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -163,6 +174,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 <section class="hero">
+  <div class="hero-bg">
+    <div class="hero-slide" style="background-image:url('/assets/ps-hero-1.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('/assets/ps-hero-2.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('/assets/ps-hero-3.jpg')"></div>
+  </div>
   <div class="wrap hero-inner">
     <div class="hero-badge">Jersey Shore Premium Provider · Bay Head, NJ</div>
     <h1>Lawn Care &amp; Landscaping<br><em>Bay Head, NJ</em></h1>
@@ -223,6 +239,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="why-card"><h4>🗓️ Flexible Scheduling</h4><p>Book online or call. We work around your schedule, including for absentee owners.</p></div>
   <div class="why-card"><h4>✅ Satisfaction Guaranteed</h4><p>Not happy? We come back and make it right — no questions asked, no runaround.</p></div>
 </div>
+  </div>
+</section>
+<section style="padding:48px 0;background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-h">ProServ Homes in Action</h2>
+    <div class="photos-grid">
+      <img src="/assets/ps-hero-1.jpg" alt="ProServ crew maintaining estate landscape" loading="lazy">
+      <img src="/assets/ps-hero-2.jpg" alt="ProServ crew at stone manor property" loading="lazy">
+      <img src="/assets/ps-hero-3.jpg" alt="ProServ crew mowing and landscaping" loading="lazy">
+      <img src="/assets/ps-hero-4.jpg" alt="ProServ landscaper planting" loading="lazy">
+    </div>
   </div>
 </section>
 <section class="areas-section">
