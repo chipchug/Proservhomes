@@ -101,3 +101,16 @@ drop policy if exists "Admin can update applications" on applications;
 create policy "Admin can read applications"   on applications for select to authenticated using (is_proserv_admin());
 create policy "Admin can update applications" on applications for update to authenticated using (is_proserv_admin()) with check (is_proserv_admin());
 -- (the existing "Anyone can submit an application" INSERT policy stays)
+
+-- 7. Payout requests: contractors can still SUBMIT, only admin can see/manage --
+drop policy if exists "contractors_read_own" on public.payout_requests;
+drop policy if exists "Admin manages payout requests" on public.payout_requests;
+create policy "Admin manages payout requests" on public.payout_requests
+  for all to authenticated using (is_proserv_admin()) with check (is_proserv_admin());
+-- ("contractors_insert_own" INSERT policy stays; edge functions use the service role and are unaffected)
+
+-- 8. Territories: admin only ------------------------------------------------
+drop policy if exists "Service role full access on territories" on territories;
+drop policy if exists "Admin manages territories" on territories;
+create policy "Admin manages territories" on territories
+  for all to authenticated using (is_proserv_admin()) with check (is_proserv_admin());
