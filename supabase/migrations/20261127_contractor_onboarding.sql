@@ -88,3 +88,16 @@ begin
 end;
 $$;
 grant execute on function book_interview(text, timestamptz) to anon, authenticated;
+
+-- 6. Lock down applications: anyone can APPLY, only admin can READ/UPDATE ----
+create or replace function is_proserv_admin()
+returns boolean language sql stable as $$
+  select lower(coalesce(auth.jwt() ->> 'email', '')) in ('nick@proservhomes.co', 'hello@proservhomes.co');
+$$;
+
+drop policy if exists "Service role can read/update applications" on applications;
+drop policy if exists "Admin can read applications" on applications;
+drop policy if exists "Admin can update applications" on applications;
+create policy "Admin can read applications"   on applications for select to authenticated using (is_proserv_admin());
+create policy "Admin can update applications" on applications for update to authenticated using (is_proserv_admin()) with check (is_proserv_admin());
+-- (the existing "Anyone can submit an application" INSERT policy stays)
