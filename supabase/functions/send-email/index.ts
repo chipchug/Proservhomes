@@ -605,6 +605,37 @@ async function buildEmails(payload: EmailPayload, adminEmail?: string): Promise<
     return msgs;
   }
 
+  // ── contractor_interview_booked ──────────────────────────────────────────
+  if (event === "contractor_interview_booked") {
+    const applicant = (payload as any).applicant as { name: string; email: string; phone?: string } | undefined;
+    const iv = (payload as any).interview as { when: string; iso: string } | undefined;
+    const first = applicant?.name?.split(" ")[0] ?? "there";
+    if (applicant?.email && iv) {
+      msgs.push({
+        to: applicant.email,
+        recipient: "applicant",
+        subject: `📞 Your ProServ Homes call: ${iv.when}`,
+        html: emailHtml({
+          headline: `You're booked, ${first}.`,
+          body: `Nick, owner of ProServ Homes, will call you at <strong>${applicant.phone ?? "the number you gave us"}</strong> on <strong>${iv.when} (Eastern)</strong>. The call takes 15 minutes.<br><br>Have ready: your equipment list, the towns you cover, and your rates for a typical driveway or property. If you need to reschedule, reply to this email.`,
+        }),
+      });
+    }
+    if (adminEmail && iv) {
+      msgs.push({
+        to: adminEmail,
+        recipient: "admin",
+        subject: `📞 Interview booked: ${applicant?.name ?? "Applicant"} · ${iv.when}`,
+        html: emailHtml({
+          headline: "New operator interview",
+          body: `<strong>${applicant?.name ?? "Applicant"}</strong> booked <strong>${iv.when}</strong>.<br>Phone: <a href="tel:${applicant?.phone ?? ""}" style="color:#F26310">${applicant?.phone ?? "-"}</a><br><br>Open the application in admin for their documents, equipment and the call script.`,
+          ctaUrl: "https://proservhomes.co/admin/",
+          ctaLabel: "Open Application",
+        }),
+      });
+    }
+  }
+
   // ── contractor_application_submitted ─────────────────────────────────────
   if (event === "contractor_application_submitted") {
     const applicant = (payload as any).applicant as { name: string; email: string } | undefined;

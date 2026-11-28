@@ -1965,11 +1965,12 @@ function openAppDetail(id){
     +'</div>'
   +'</div>';
   // Missing doc warnings
-  if(!a.coi_url||!photos.length){
+  var _docs=a.documents||{};var _hasCoi=!!(a.coi_url||_docs.coi_gl);
+  if(!_hasCoi||!photos.length){
     html+='<div style="background:rgba(242,99,16,.12);border:1px solid rgba(242,99,16,.35);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--orange);font-weight:700">'
       +'⚠️ Missing: '
-      +(!a.coi_url?'COI not uploaded':'')
-      +(!a.coi_url&&!photos.length?' · ':'')
+      +(!_hasCoi?'COI not uploaded':'')
+      +(!_hasCoi&&!photos.length?' · ':'')
       +(!photos.length?'No work photos uploaded':'')
     +'</div>';
   }
@@ -1984,14 +1985,41 @@ function openAppDetail(id){
     html+='<div style="margin-bottom:18px"><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);margin-bottom:8px">Coverage Towns</div>'
       +'<div style="display:flex;flex-wrap:wrap;gap:6px">'+coverageTowns.map(function(t){return'<span style="font-size:13px;font-weight:700;padding:5px 12px;background:var(--surface-2);border:1px solid var(--border-2);color:var(--fg);border-radius:20px">'+esc(t)+'</span>'}).join('')+'</div></div>';
   }
-  // COI
-  html+='<div style="margin-bottom:18px"><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);margin-bottom:8px">Certificate of Insurance (COI)</div>';
-  if(a.coi_url){
-    html+='<a href="'+esc(a.coi_url)+'" target="_blank" style="display:inline-flex;align-items:center;gap:7px;padding:10px 16px;background:var(--green-dim);border:1px solid var(--green);border-radius:10px;color:var(--green);font-size:14px;font-weight:700;text-decoration:none">📄 View COI Document</a>';
-  } else {
-    html+='<div style="font-size:13px;color:var(--red,#e04040);font-weight:600">⚠️ Not uploaded — request before approving</div>';
+  // Interview + call script
+  var L='<div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);margin-bottom:8px">';
+  if(a.interview_at){
+    var iv=new Date(a.interview_at).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    html+='<div style="margin-bottom:18px;padding:14px;border:1.5px solid var(--orange);border-radius:12px;background:rgba(242,99,16,.08)">'+L+'Phone Interview</div>'
+      +'<div style="font-size:16px;font-weight:800">📞 '+iv+'</div>'
+      +(a.phone?'<a href="tel:'+esc(a.phone)+'" style="display:inline-block;margin-top:8px;padding:8px 14px;background:var(--orange);color:#fff;border-radius:10px;font-weight:800;text-decoration:none">Call '+esc(a.phone)+'</a>':'')
+      +'<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:800;font-size:14px">📋 15-minute call script</summary>'+callScriptHtml(a)+'</details></div>';
+  } else if(a.status==='pending'){
+    html+='<div style="margin-bottom:18px;font-size:13px;color:var(--fg-3)">No interview booked yet. <details style="display:inline"><summary style="cursor:pointer;color:var(--orange);font-weight:700;display:inline">Call script</summary>'+callScriptHtml(a)+'</details></div>';
   }
-  html+='</div>';
+  // Operation details
+  var eq=Array.isArray(a.equipment)?a.equipment:[], av=Array.isArray(a.availability)?a.availability:[];
+  if(eq.length||a.crew_size||a.business_name){
+    html+='<div style="margin-bottom:18px">'+L+'Operation</div><div style="font-size:14px;color:var(--fg-2);line-height:1.7">'
+      +(a.business_name?'<strong>'+esc(a.business_name)+'</strong><br>':'')
+      +(a.crew_size?'Crew: '+esc(String(a.crew_size))+'<br>':'')
+      +(eq.length?'Equipment: '+eq.map(esc).join(', ')+'<br>':'')
+      +(av.length?'Availability: '+av.map(esc).join(', ')+'<br>':'')
+      +(a.hic_number?'NJ HIC #: '+esc(a.hic_number):'')
+      +'</div></div>';
+  }
+  // Documents (private bucket, signed links)
+  html+='<div style="margin-bottom:18px">'+L+'Documents</div><div style="display:flex;flex-wrap:wrap;gap:8px">';
+  var DL={coi_gl:'General Liability COI',w9:'W-9',wc:"Workers' Comp",auto:'Commercial Auto',hic:'NJ HIC'};
+  var anyDoc=false;
+  Object.keys(DL).forEach(function(k){ if(_docs[k]){anyDoc=true;html+='<button onclick="openAppDoc(\''+esc(_docs[k])+'\')" style="padding:10px 14px;background:var(--green-dim);border:1px solid var(--green);border-radius:10px;color:var(--green);font-size:13px;font-weight:700;cursor:pointer">📄 '+DL[k]+'</button>';} });
+  if(_docs.wc_exempt){html+='<span style="padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:13px;color:var(--fg-2)">WC: claims exempt (no employees)</span>';}
+  if(a.coi_url){anyDoc=true;html+='<a href="'+esc(a.coi_url)+'" target="_blank" style="padding:10px 14px;background:var(--green-dim);border:1px solid var(--green);border-radius:10px;color:var(--green);font-size:13px;font-weight:700;text-decoration:none">📄 COI (older upload)</a>';}
+  if(!anyDoc)html+='<div style="font-size:13px;color:var(--red,#e04040);font-weight:600">⚠️ No documents — request before approving</div>';
+  html+='</div></div>';
+  // Insurance agent + references
+  var ag=a.insurance_agent||null, refs=Array.isArray(a.references_list)?a.references_list:[];
+  if(ag&&ag.name){html+='<div style="margin-bottom:18px">'+L+'Insurance Agent — verify COI here</div><div style="font-size:14px;color:var(--fg-2)">'+esc(ag.name)+' · <a href="tel:'+esc(ag.phone||'')+'" style="color:var(--orange)">'+esc(ag.phone||'')+'</a>'+(ag.email?' · '+esc(ag.email):'')+'</div></div>';}
+  if(refs.length){html+='<div style="margin-bottom:18px">'+L+'References</div>'+refs.map(function(r){return '<div style="font-size:14px;color:var(--fg-2)">'+esc(r.name||'')+' · <a href="tel:'+esc(r.phone||'')+'" style="color:var(--orange)">'+esc(r.phone||'')+'</a></div>';}).join('')+'</div>';}
   // Services
   if(services.length){
     html+='<div style="margin-bottom:18px"><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);margin-bottom:8px">Services Offered</div>'
@@ -2040,6 +2068,28 @@ function openAppDetail(id){
   body.innerHTML=html;
   modal.style.display='block';
   document.body.style.overflow='hidden';
+}
+async function openAppDoc(path){
+  var w=window.open('','_blank');
+  var r=await _sb.storage.from('contractor-docs').createSignedUrl(path,600);
+  if(r.error||!r.data){if(w)w.close();showToast('Could not open document: '+(r.error?r.error.message:'no access'));return;}
+  if(w)w.location=r.data.signedUrl;else window.location=r.data.signedUrl;
+}
+function callScriptHtml(a){
+  var first=esc((a.name||'').split(' ')[0]||'there');
+  var svc=[];try{svc=Array.isArray(a.services)?a.services:JSON.parse(a.services||'[]');}catch(e){}
+  var snow=svc.indexOf('Snow Removal')>-1;
+  var step=function(t,body){return '<div style="margin:10px 0"><div style="font-weight:800;color:var(--orange);font-size:13px">'+t+'</div><div style="font-size:13px;color:var(--fg-2);line-height:1.6">'+body+'</div></div>';};
+  return '<div style="padding:4px 2px 0">'
+   +step('0:00 — Open (1 min)','"Hey '+first+', it\'s Nick from ProServ Homes. Got 15 minutes? Here\'s how this goes: I\'ll tell you how we work, ask you a few questions, and we\'ll both know by the end if it\'s a fit."')
+   +step('1:00 — How ProServ works (2 min)','"We sell and manage the work: residential and commercial snow, lawn, landscaping, gutters, pressure washing. We handle the clients, billing and paperwork. You do the work, take before and after photos in our app, and get paid a set dollar amount per job, fast, every time. The clients are ProServ\'s. You never quote, bill or contact them directly."')
+   +step('3:00 — Their operation (4 min)','• "Walk me through your crew. Who actually shows up?"<br>• "What equipment do you own, and what happens if a truck goes down mid-job?"<br>• "Which towns can you cover without stretching?"'+(snow?'<br>• "How many driveways or lots can you clear in a 6-inch storm?"<br>• "How many other accounts are you already plowing? Where would we rank?"':'<br>• "What\'s your capacity per week right now?"'))
+   +step('7:00 — Reliability (3 min)','• "Tell me about a time you couldn\'t make a job. What did you do?"<br>• "If I text you at 3 AM during a storm, how fast do I hear back?" <em>(Standard: within 30 minutes during events.)</em><br>• "Are you comfortable photographing every job in the app?"')
+   +step('10:00 — Paperwork check (2 min)','"I see your docs came in. I\'ll confirm your policy with '+esc((a.insurance_agent&&a.insurance_agent.name)||'your agent')+' directly, and ProServ and the client get named as additional insured on certificates. Any reason that\'s a problem?"'+(snow?' "Your auto policy has the plow endorsement?"':''))
+   +step('12:00 — Rates (2 min)','"What do you need per [driveway / visit / property] to make it worth it?" <em>Get a dollar number. Never share client pricing or percentages.</em>')
+   +step('14:00 — Close (1 min)','<strong>Strong fit:</strong> "I like what I\'m hearing. Next step is a small paid trial job. I\'ll text you the details and the operator agreement this week."<br><strong>Not sure:</strong> "Appreciate your time. I\'ll review everything and text you by Friday either way."')
+   +step('🚩 Pass if…','Vague about insurance · wants cash · asks to deal with clients directly · bad-mouths every past company · slow to answer during this process · no questions back about the work.')
+   +'</div>';
 }
 function closeAppDetail(){
   var modal=document.getElementById('appDetailModal');

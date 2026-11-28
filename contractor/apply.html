@@ -356,6 +356,10 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;min-hei
     <h1>ProServ Pro Application</h1>
     <p>Tell us about yourself and your work — we review every application personally.</p>
   </div>
+  <div style="background:#2a1608;border-bottom:1px solid var(--orange);padding:16px 22px;font-size:13px;line-height:1.6;color:var(--fg-2)">
+    <strong style="color:var(--orange);font-size:14px">⚠️ Have these ready before you start</strong><br>
+    You <strong>cannot submit</strong> this application without uploading: Certificate of Insurance (General Liability) · W-9 · Workers' Comp certificate (or exemption) · Commercial Auto with plow endorsement <em>(snow operators)</em> · NJ HIC registration <em>(fencing, concrete, pavers, handyman)</em> · your insurance agent's contact · 2 references · 2+ work photos.
+  </div>
 
   <div class="form-body">
 
@@ -404,26 +408,69 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;min-hei
       <div class="field"><label>Qualifications, licenses, or certifications</label>
         <textarea id="aQuals" placeholder="Example: NJ Home Improvement Contractor license #123456, OSHA 10 certified, EPA Lead-Safe certified"></textarea>
       </div>
-      <div class="field">
-        <label>Certificate of Insurance (COI) <span style="color:var(--orange)">*</span></label>
-        <p style="font-size:12px;color:var(--fg-3);margin-bottom:10px;line-height:1.5">Upload your current COI showing general liability coverage. PDF, JPG, or PNG accepted.</p>
-        <div class="photo-upload-area" id="coiUploadArea" onclick="document.getElementById('coiInput').click()">
-          <div style="font-size:28px;margin-bottom:8px" id="coiIcon">📄</div>
-          <div style="font-size:14px;font-weight:600;margin-bottom:4px" id="coiLabel">Tap to upload COI</div>
-          <div style="font-size:12px;color:var(--fg-3)">PDF, JPG, or PNG</div>
-          <input type="file" id="coiInput" accept=".pdf,image/*" onchange="handleCOI(this)">
+      <div class="field-row">
+        <div class="field"><label>Business name (LLC / DBA)</label><input id="aBizName" placeholder="Rodriguez Landscaping LLC"></div>
+        <div class="field"><label>Crew size (incl. you) *</label><input id="aCrew" type="number" min="1" max="50" placeholder="3"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Equipment &amp; Availability</div>
+      <div class="field"><label>Equipment you own *</label>
+        <div class="svc-tags" id="equipTags">
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Plow truck">🛻 Plow truck</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Salter / spreader">🧂 Salter / spreader</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Skid steer / loader">🚜 Skid steer / loader</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Snowblowers">❄️ Snowblowers</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Sidewalk machine / box">🧱 Sidewalk machine</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Commercial mowers">🌿 Commercial mowers</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Trailer">🚛 Trailer</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Excavator / mini-ex">🏗️ Excavator</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Pressure washer / soft wash rig">💦 Pressure / soft wash</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Ladders / gutter equipment">🪜 Ladders / gutters</div>
         </div>
-        <div id="coiPreview" style="display:none;margin-top:12px;border-radius:10px;overflow:hidden;border:1.5px solid var(--green);position:relative;">
-          <img id="coiPreviewImg" src="" alt="COI preview" style="display:none;width:100%;max-height:220px;object-fit:contain;background:var(--surface-2);">
-          <div id="coiPreviewPdf" style="display:none;padding:14px 16px;background:var(--surface-2);display:flex;align-items:center;gap:12px;">
-            <span style="font-size:28px">📄</span>
-            <div>
-              <div id="coiPreviewName" style="font-size:13px;font-weight:700;color:var(--fg)"></div>
-              <div style="font-size:11px;color:var(--green);font-weight:600;margin-top:2px">✓ COI uploaded</div>
-            </div>
-            <button onclick="removeCOI(event)" style="margin-left:auto;background:rgba(0,0,0,.5);border:none;color:#fff;border-radius:50%;width:22px;height:22px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">×</button>
-          </div>
+      </div>
+      <div class="field" style="margin-top:12px"><label>When can you work? *</label>
+        <div class="svc-tags" id="availTags">
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Weekdays">Weekdays</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Weekends">Weekends</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="24/7 during storms">24/7 during storms</div>
+          <div class="svc-tag" onclick="toggleSvc(this);updateChecklist()" data-v="Overnight">Overnight</div>
         </div>
+      </div>
+    </div>
+
+    <div class="form-section" id="docsSection">
+      <div class="form-section-title">Required Documents <span style="color:var(--orange)">*</span></div>
+      <p style="font-size:12px;color:var(--fg-3);margin:0 0 14px;line-height:1.6">These are stored privately and only seen by ProServ Homes management. PDF, JPG or PNG. <strong style="color:var(--orange)">Your application cannot be submitted until every required document is uploaded.</strong></p>
+      <div id="docSlots"></div>
+      <label id="wcExemptWrap" style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:-4px 0 14px;font-size:12px;color:var(--fg-2);line-height:1.6">
+        <input type="checkbox" id="wcExempt" onchange="updateChecklist()" style="margin-top:2px;width:16px;height:16px;flex-shrink:0;accent-color:var(--orange)">
+        <span>I have <strong>no employees</strong> (sole owner-operator) and do not carry workers' comp. I understand I must provide a WC certificate before anyone else works under me on a ProServ job.</span>
+      </label>
+      <div class="field" id="hicNumWrap" style="display:none"><label>NJ HIC registration number *</label><input id="aHic" placeholder="13VH12345678" oninput="updateChecklist()"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Insurance Agent <span style="color:var(--orange)">*</span></div>
+      <p style="font-size:12px;color:var(--fg-3);margin:0 0 12px;line-height:1.5">We confirm every policy directly with your agent before you're assigned work.</p>
+      <div class="field-row">
+        <div class="field"><label>Agent / agency name *</label><input id="aAgentName" placeholder="Costello Insurance" oninput="updateChecklist()"></div>
+        <div class="field"><label>Agent phone *</label><input id="aAgentPhone" type="tel" placeholder="(973) 555-0000" oninput="updateChecklist()"></div>
+      </div>
+      <div class="field"><label>Agent email</label><input id="aAgentEmail" type="email" placeholder="agent@agency.com"></div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">References <span style="color:var(--orange)">*</span></div>
+      <p style="font-size:12px;color:var(--fg-3);margin:0 0 12px;line-height:1.5">Two contractors, property managers or clients you've worked for. We do call them.</p>
+      <div class="field-row">
+        <div class="field"><label>Reference 1 — name &amp; company *</label><input id="aRef1" placeholder="Mike Smith, Shore PM" oninput="updateChecklist()"></div>
+        <div class="field"><label>Reference 1 — phone *</label><input id="aRef1p" type="tel" oninput="updateChecklist()"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Reference 2 — name &amp; company *</label><input id="aRef2" oninput="updateChecklist()"></div>
+        <div class="field"><label>Reference 2 — phone *</label><input id="aRef2p" type="tel" oninput="updateChecklist()"></div>
       </div>
     </div>
 
@@ -461,12 +508,22 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;min-hei
       </label>
     </div>
 
-    <button class="submit-btn" id="submitBtn" onclick="if(!this.disabled)submitApplication()">Submit Application</button>
-    <div style="text-align:center;font-size:12px;color:var(--fg-3);margin-top:12px">We typically respond within 1–2 business days.</div>
+    <div id="checklist" style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:16px;font-size:13px;line-height:1.9"></div>
+    <button class="submit-btn" id="submitBtn" disabled style="opacity:.45;cursor:not-allowed" onclick="if(!this.disabled)submitApplication()">Complete the checklist to submit</button>
+    <div style="text-align:center;font-size:12px;color:var(--fg-3);margin-top:12px">Next step after submitting: pick a 15-minute phone interview time.</div>
 
   </div>
 </div><!-- /formPage -->
 </div><!-- /formModal -->
+
+<!-- ═══════════════════ INTERVIEW BOOKING ═══════════════════ -->
+<div id="bookModal" style="display:none;position:fixed;inset:0;z-index:300;overflow-y:auto;background:rgba(0,0,0,.75)">
+  <div style="margin:40px auto;max-width:560px;width:calc(100% - 32px);background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.6)">
+    <div class="form-hero" style="padding:28px 24px"><h1 style="font-size:24px">✅ Application received</h1>
+      <p>Last step: pick a time for a <strong>15-minute phone call</strong> with Nick, owner of ProServ Homes. He'll call the number you gave us.</p></div>
+    <div style="padding:22px 24px" id="bookBody"><div style="text-align:center;color:var(--fg-3);padding:20px">Loading open times…</div></div>
+  </div>
+</div>
 
 <!-- ═══════════════════ SUCCESS POPUP ═══════════════════ -->
 <div class="popup-overlay" id="successPopup">
@@ -513,49 +570,77 @@ function handleModalClick(e){if(e.target===document.getElementById('formModal'))
 
 function toggleSvc(el){el.classList.toggle('selected');}
 
-function handleCOI(input){
-  var f=input.files&&input.files[0];
-  if(!f)return;
-  _coiFile=f;
-  var label=document.getElementById('coiLabel');
-  var icon=document.getElementById('coiIcon');
-  var area=document.getElementById('coiUploadArea');
-  var preview=document.getElementById('coiPreview');
-  var previewImg=document.getElementById('coiPreviewImg');
-  var previewPdf=document.getElementById('coiPreviewPdf');
-  var previewName=document.getElementById('coiPreviewName');
-  label.textContent=f.name;
-  if(icon)icon.textContent='✅';
-  area.style.borderColor='var(--green)';
-  input.value='';
-  // Show preview
-  preview.style.display='block';
-  if(f.type.startsWith('image/')){
-    var reader=new FileReader();
-    reader.onload=function(e){previewImg.src=e.target.result;};
-    reader.readAsDataURL(f);
-    previewImg.style.display='block';
-    previewPdf.style.display='none';
-  } else {
-    previewImg.style.display='none';
-    previewPdf.style.display='flex';
-    if(previewName)previewName.textContent=f.name;
+/* ── Required documents ─────────────────────────────────────────── */
+var DOCS=[
+  {k:'coi_gl',label:'Certificate of Insurance — General Liability',hint:'$1M per occurrence minimum. Must not exclude snow/ice work if you plow.',when:function(){return true;}},
+  {k:'w9',label:'W-9 (signed)',hint:'Needed to pay you and send your 1099.',when:function(){return true;}},
+  {k:'wc',label:"Workers' Comp certificate",hint:'Or check the exemption box below if you have no employees.',when:function(){return true;},optionalIf:function(){return document.getElementById('wcExempt').checked;}},
+  {k:'auto',label:'Commercial Auto — with snowplow endorsement',hint:'Required for snow operators. Personal auto policies do not cover plowing.',when:function(){return hasSvc(['Snow Removal']);}},
+  {k:'hic',label:'NJ Home Improvement Contractor (HIC) registration',hint:'Required by NJ law for fencing, concrete, pavers and handyman work.',when:function(){return hasSvc(['Fence Install / Repair','Concrete Work','Paver Installation','Handyman Services']);}}
+];
+var _docFiles={};
+function hasSvc(list){return Array.from(document.querySelectorAll('#svcTags .svc-tag.selected')).some(function(el){return list.indexOf(el.dataset.svc)>-1;});}
+function tagVals(id){return Array.from(document.querySelectorAll('#'+id+' .svc-tag.selected')).map(function(el){return el.dataset.v;});}
+function renderDocSlots(){
+  var wrap=document.getElementById('docSlots'); if(!wrap)return;
+  wrap.innerHTML='';
+  DOCS.forEach(function(d){
+    if(!d.when())return;
+    var f=_docFiles[d.k];
+    var opt=d.optionalIf&&d.optionalIf();
+    var box=document.createElement('div');
+    box.className='photo-upload-area';
+    box.style.cssText='margin-bottom:14px;text-align:left;display:flex;align-items:center;gap:14px;padding:16px;border-color:'+(f?'var(--green)':(opt?'var(--border)':'var(--orange)'));
+    box.innerHTML='<div style="font-size:26px">'+(f?'✅':(opt?'➖':'📄'))+'</div>'
+      +'<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700">'+d.label+(opt?' <span style="color:var(--fg-3);font-weight:500">(exempt)</span>':' <span style="color:var(--orange)">*</span>')+'</div>'
+      +'<div style="font-size:12px;color:'+(f?'var(--green)':'var(--fg-3)')+';margin-top:3px;overflow-wrap:anywhere">'+(f?('Uploaded: '+f.name):d.hint)+'</div></div>'
+      +(f?'<button type="button" style="background:rgba(0,0,0,.5);border:none;color:#fff;border-radius:50%;width:26px;height:26px;cursor:pointer" data-rm="'+d.k+'">×</button>':'<div style="font-size:12px;font-weight:700;color:var(--orange);white-space:nowrap">Tap to upload</div>');
+    var inp=document.createElement('input'); inp.type='file'; inp.accept='.pdf,image/*'; inp.style.display='none';
+    inp.onchange=function(){var file=inp.files&&inp.files[0]; if(!file)return; if(file.size>15*1024*1024){alert('That file is over 15 MB. Please upload a smaller PDF or photo.');return;} _docFiles[d.k]=file; updateChecklist();};
+    box.appendChild(inp);
+    box.onclick=function(e){ if(e.target.dataset.rm){e.stopPropagation(); delete _docFiles[e.target.dataset.rm]; updateChecklist(); return;} inp.click(); };
+    wrap.appendChild(box);
+  });
+  document.getElementById('hicNumWrap').style.display=DOCS[4].when()?'block':'none';
+}
+function v(id){var el=document.getElementById(id);return el?(el.value||'').trim():'';}
+function checklistItems(){
+  var items=[
+    ['Name, phone, email, address & service towns', v('aName')&&v('aPhone')&&v('aEmail').indexOf('@')>0&&v('aHomeAddress')&&v('aCoverage')],
+    ['At least one service selected', document.querySelectorAll('#svcTags .svc-tag.selected').length>0],
+    ['Quick bio & crew size', v('aBio')&&v('aCrew')],
+    ['Equipment & availability', tagVals('equipTags').length>0&&tagVals('availTags').length>0]
+  ];
+  DOCS.forEach(function(d){
+    if(!d.when())return;
+    if(d.optionalIf&&d.optionalIf())items.push([d.label+' — exemption confirmed',true]);
+    else items.push([d.label,!!_docFiles[d.k]]);
+  });
+  if(DOCS[4].when())items.push(['NJ HIC registration number',!!v('aHic')]);
+  items.push(['Insurance agent name & phone', v('aAgentName')&&v('aAgentPhone')]);
+  items.push(['2 references with phone numbers', v('aRef1')&&v('aRef1p')&&v('aRef2')&&v('aRef2p')]);
+  items.push(['2+ work photos', _photoFiles.filter(function(f){return f;}).length>=2]);
+  items.push(['Contractor Agreement accepted', document.getElementById('agreeCheck').checked]);
+  return items;
+}
+function updateChecklist(){
+  renderDocSlots();
+  var items=checklistItems(), done=items.filter(function(i){return i[1];}).length, ok=done===items.length;
+  var el=document.getElementById('checklist');
+  el.innerHTML='<div style="font-weight:800;font-size:14px;margin-bottom:6px;color:'+(ok?'var(--green)':'var(--orange)')+'">'+(ok?'✓ Ready to submit':'Before you can submit ('+done+' of '+items.length+' done)')+'</div>'
+    +items.map(function(i){return '<div style="color:'+(i[1]?'var(--green)':'var(--fg-2)')+'">'+(i[1]?'✅':'⛔️')+' '+i[0]+'</div>';}).join('');
+  var btn=document.getElementById('submitBtn');
+  if(btn.textContent.indexOf('Submitting')<0){
+    btn.disabled=!ok; btn.style.opacity=ok?'1':'.45'; btn.style.cursor=ok?'pointer':'not-allowed';
+    btn.textContent=ok?'Submit Application':'Complete the checklist to submit';
   }
+  return ok;
 }
-function removeCOI(e){
-  e.stopPropagation();
-  _coiFile=null;
-  var label=document.getElementById('coiLabel');
-  var icon=document.getElementById('coiIcon');
-  var area=document.getElementById('coiUploadArea');
-  var preview=document.getElementById('coiPreview');
-  var previewImg=document.getElementById('coiPreviewImg');
-  label.textContent='Tap to upload COI';
-  if(icon)icon.textContent='📄';
-  area.style.borderColor='';
-  preview.style.display='none';
-  previewImg.src='';
-}
+document.addEventListener('DOMContentLoaded',function(){
+  var fp=document.getElementById('formPage');
+  ['input','change','click'].forEach(function(ev){fp.addEventListener(ev,function(){setTimeout(updateChecklist,0);});});
+  updateChecklist();
+});
 
 function addExp(){
   _expCount++;
@@ -594,6 +679,7 @@ function handlePhotos(input){
     reader.readAsDataURL(f);
   });
   input.value='';
+  updateChecklist();
 }
 
 function removePhoto(idx,el){
@@ -612,16 +698,7 @@ async function submitApplication(){
 
   var homeAddress=(document.getElementById('aHomeAddress').value||'').trim();
   var coverage=(document.getElementById('aCoverage').value||'').trim();
-  if(!name){alert('Please enter your name.');return;}
-  if(!phone){alert('Please enter your phone number.');return;}
-  if(!homeAddress){alert('Please enter your home address.');return;}
-  if(!coverage){alert('Please enter the cities/towns you can service.');return;}
-  if(!document.getElementById('agreeCheck').checked){alert('Please read and agree to the Contractor Agreement before submitting.');return;}
-  if(!email||!email.includes('@')){alert('Please enter a valid email address.');return;}
-  if(!bio){alert('Please tell us a bit about yourself.');return;}
-  if(!_coiFile){alert('Please upload your Certificate of Insurance (COI).');return;}
-  var validPhotos=_photoFiles.filter(function(f){return f!==null;});
-  if(validPhotos.length<2){alert('Please upload at least 2 work photos (before/after pairs preferred).');return;}
+  if(!updateChecklist()){alert('Your application is missing required items. Check the list above the Submit button.');document.getElementById('checklist').scrollIntoView({behavior:'smooth',block:'center'});return;}
 
   btn.disabled=true;btn.textContent='Submitting…';
 
@@ -641,19 +718,24 @@ async function submitApplication(){
     if(t||d)expItems.push({title:t,company:c,years:y,description:d});
   });
 
-  // Upload COI to Supabase Storage
-  var coiUrl=null;
-  if(_sb&&_coiFile){
+  // Upload required documents to the PRIVATE contractor-docs bucket
+  var appId='app_'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():(Date.now()+'_'+Math.random().toString(36).slice(2)));
+  var docPaths={};
+  for(var dk in _docFiles){
+    var df=_docFiles[dk];
+    var dext=(df.name.split('.').pop()||'pdf').toLowerCase();
+    var dpath=appId+'/'+dk+'.'+dext;
     try{
-      var ext=_coiFile.name.split('.').pop()||'pdf';
-      var coiPath='coi/'+Date.now()+'_'+name.replace(/\s+/g,'_')+'.'+ext;
-      var coiUp=await _sb.storage.from('documents').upload(coiPath,_coiFile,{upsert:true});
-      if(!coiUp.error){
-        var coiPub=_sb.storage.from('documents').getPublicUrl(coiPath);
-        if(coiPub.data&&coiPub.data.publicUrl)coiUrl=coiPub.data.publicUrl;
-      }
-    }catch(e){}
+      var dup=await _sb.storage.from('contractor-docs').upload(dpath,df,{upsert:false,contentType:df.type||undefined});
+      if(dup.error)throw dup.error;
+      docPaths[dk]=dpath;
+    }catch(e){
+      btn.disabled=false;btn.textContent='Submit Application';
+      alert('We could not upload your '+dk.toUpperCase()+' document. Please check your connection and try again.\n\n'+(e.message||''));
+      return;
+    }
   }
+  if(document.getElementById('wcExempt').checked&&!docPaths.wc)docPaths.wc_exempt=true;
 
   // Upload photos to Supabase Storage
   var photoUrls=[];
@@ -687,8 +769,17 @@ async function submitApplication(){
     experience:JSON.stringify(expItems),
     qualifications:(document.getElementById('aQuals').value||'').trim()||null,
     photo_urls:JSON.stringify(photoUrls),
-    coi_url:coiUrl,
+    coi_url:null,
     services:JSON.stringify(svcs),
+    id:appId,
+    documents:docPaths,
+    business_name:v('aBizName')||null,
+    crew_size:parseInt(v('aCrew'),10)||null,
+    equipment:tagVals('equipTags'),
+    availability:tagVals('availTags'),
+    references_list:[{name:v('aRef1'),phone:v('aRef1p')},{name:v('aRef2'),phone:v('aRef2p')}],
+    insurance_agent:{name:v('aAgentName'),phone:v('aAgentPhone'),email:v('aAgentEmail')||null},
+    hic_number:v('aHic')||null,
     status:'pending',
     payout_pct:_payoutPct
   };
@@ -717,10 +808,71 @@ async function submitApplication(){
   var opts={method:'POST',headers:{'Content-Type':'application/json','apikey':SKEY,'Authorization':'Bearer '+SKEY},body:JSON.stringify(payload)};
   fetch(SURL+'/functions/v1/send-email',opts).catch(function(){});
 
-  btn.disabled=false;btn.textContent='Submit Application';
-  document.getElementById('successPopup').classList.add('show');
-  window.scrollTo(0,0);
+  btn.textContent='Submitted ✓';
+  _bookingApp={id:appId,name:name,email:email,phone:phone};
+  closeForm();
+  setTimeout(openBooking,320);
 }
+
+/* ── Interview booking (15-min lunch slots, Eastern time) ───────── */
+var _bookingApp=null, _slotPick=null;
+function etParts(date){var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short'}).formatToParts(date);var o={};f.forEach(function(p){o[p.type]=p.value;});return o;}
+function etToDate(y,m,d,hh,mm){var guess=Date.UTC(y,m-1,d,hh,mm);var p=etParts(new Date(guess));var asUTC=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute);return new Date(guess-(asUTC-guess));}
+async function openBooking(){
+  var m=document.getElementById('bookModal'); m.style.display='block'; document.body.style.overflow='hidden';
+  var body=document.getElementById('bookBody');
+  try{
+    var st=await _sb.from('interview_settings').select('*').eq('id',1).single();
+    var tk=await _sb.rpc('taken_interview_slots');
+    if(st.error)throw st.error;
+    var cfg=st.data, taken={};
+    (tk.data||[]).forEach(function(t){taken[new Date(t).getTime()]=1;});
+    var sh=+cfg.start_time.split(':')[0], sm=+cfg.start_time.split(':')[1];
+    var days=[], now=Date.now(), dows={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:7};
+    for(var i=0;i<=cfg.days_ahead;i++){
+      var p=etParts(new Date(now+i*864e5));
+      if(cfg.weekdays.indexOf(dows[p.weekday])<0)continue;
+      var slots=[];
+      for(var k=0;k<cfg.slot_count;k++){
+        var tot=sh*60+sm+k*cfg.slot_minutes;
+        var dt=etToDate(+p.year,+p.month,+p.day,Math.floor(tot/60),tot%60);
+        if(dt.getTime()<now+2*36e5)continue;
+        slots.push({dt:dt,taken:!!taken[dt.getTime()]});
+      }
+      if(slots.length)days.push({label:new Date(etToDate(+p.year,+p.month,+p.day,12,0)).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric'}),slots:slots});
+    }
+    if(!days.length){body.innerHTML='<p style="color:var(--fg-2);line-height:1.6">All interview times are booked right now. Nick will text you within 1–2 business days to set up a call.</p><button class="submit-btn" onclick="finishBooking(false)">Done</button>';return;}
+    body.innerHTML='<p style="font-size:13px;color:var(--fg-3);margin:0 0 14px">All times Eastern. Calls are 15 minutes. Be somewhere you can talk.</p>'
+      +days.map(function(d){return '<div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;margin-bottom:8px">'+d.label+'</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'
+        +d.slots.map(function(sl){var t=sl.dt.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+          return sl.taken?'<button disabled style="padding:10px 4px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--fg-3);text-decoration:line-through;font-size:13px">'+t+'</button>'
+          :'<button class="slot-btn" data-t="'+sl.dt.toISOString()+'" onclick="pickSlot(this)" style="padding:10px 4px;border-radius:10px;border:1.5px solid var(--orange);background:transparent;color:var(--fg);font-weight:700;font-size:13px;cursor:pointer">'+t+'</button>';}).join('')
+        +'</div></div>';}).join('')
+      +'<button class="submit-btn" id="bookBtn" disabled style="opacity:.45" onclick="confirmBooking()">Pick a time above</button>';
+  }catch(e){
+    body.innerHTML='<p style="color:var(--fg-2);line-height:1.6">Your application is saved. We couldn\'t load interview times, so Nick will text you within 1–2 business days to set up a call.</p><button class="submit-btn" onclick="finishBooking(false)">Done</button>';
+  }
+}
+function pickSlot(b){
+  document.querySelectorAll('.slot-btn').forEach(function(x){x.style.background='transparent';x.style.color='var(--fg)';});
+  b.style.background='var(--orange)'; b.style.color='#fff'; _slotPick=b.dataset.t;
+  var btn=document.getElementById('bookBtn'); btn.disabled=false; btn.style.opacity='1';
+  btn.textContent='Confirm '+new Date(_slotPick).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'});
+}
+async function confirmBooking(){
+  var btn=document.getElementById('bookBtn'); btn.disabled=true; btn.textContent='Booking…';
+  var r=await _sb.rpc('book_interview',{p_app_id:_bookingApp.id,p_slot:_slotPick});
+  if(r.error||r.data!=='ok'){
+    alert(r.data==='taken'?'Someone just grabbed that time. Please pick another.':'That time is no longer available. Please pick another.');
+    _slotPick=null; openBooking(); return;
+  }
+  var when=new Date(_slotPick).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+  var payload={event:'contractor_interview_booked',applicant:{name:_bookingApp.name,email:_bookingApp.email,phone:_bookingApp.phone},interview:{when:when,iso:_slotPick,app_id:_bookingApp.id}};
+  fetch(SURL+'/functions/v1/send-email',{method:'POST',headers:{'Content-Type':'application/json','apikey':SKEY,'Authorization':'Bearer '+SKEY},body:JSON.stringify(payload)}).catch(function(){});
+  document.getElementById('bookBody').innerHTML='<div style="text-align:center;padding:10px 0"><div style="font-size:40px">📞</div><h2 style="margin:8px 0">You\'re booked</h2><p style="color:var(--fg-2);line-height:1.6"><strong>'+when+' (Eastern)</strong><br>Nick will call you at '+_bookingApp.phone+'. A confirmation email is on its way.</p>'
+    +'<p style="font-size:13px;color:var(--fg-3);line-height:1.6;margin-top:14px">Have ready: your equipment list, the towns you cover, and your rates for a typical driveway or property.</p><button class="submit-btn" onclick="finishBooking(true)">Done</button></div>';
+}
+function finishBooking(){document.getElementById('bookModal').style.display='none';document.body.style.overflow='';window.scrollTo(0,0);}
 
 // Scroll-triggered feature card animations
 // Observes the text block; fires when ~80% of the text is in the viewport
