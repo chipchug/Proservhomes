@@ -1081,6 +1081,17 @@ img { max-width:100%; display:block; }
             <textarea class="form-textarea" id="cf-message" name="message" placeholder="Property types, locations, current pain points…" rows="3"></textarea>
           </div>
 
+          <div class="form-group">
+            <label class="form-label" for="cf-files">Site maps or property photos <span style="text-transform:none;letter-spacing:0;opacity:.7">(optional, up to 5)</span></label>
+            <label for="cf-files" id="cf-drop" style="display:block;border:1.5px dashed rgba(255,255,255,.22);border-radius:12px;padding:18px;text-align:center;cursor:pointer;font-size:14px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.03)">
+              <span style="font-size:22px;display:block;margin-bottom:4px">📎</span>
+              Tap to upload site maps, plot plans or photos<br><span style="font-size:12px;opacity:.7">PDF, JPG or PNG &middot; 15 MB max each</span>
+            </label>
+            <input type="file" id="cf-files" accept=".pdf,image/*" multiple style="display:none">
+            <div id="cf-file-list" style="color:rgba(255,255,255,.85);font-size:13px;margin-top:8px;line-height:1.7"></div>
+            <input type="hidden" name="site_map_links" id="cf-file-links">
+          </div>
+
           <button class="form-submit" type="submit" id="cf-submit">
             Request My Facilities Proposal →
           </button>
@@ -1228,21 +1239,55 @@ img { max-width:100%; display:block; }
     submit.textContent = 'Sending…';
     submit.disabled = true;
 
-    fetch(form.action, {
+    uploadSiteFiles().then(function(links){
+      document.getElementById('cf-file-links').value = links.join('\n');
+      return fetch(form.action, {
       method: 'POST',
       body: new FormData(form),
       headers: { 'Accept': 'application/json' }
-    })
-    .then(function(res) {
+    });
+    }).then(function(res) {
       form.style.display = 'none';
       success.style.display = 'block';
     })
     .catch(function() {
-      // On network error still show success — Formspree queues
       form.style.display = 'none';
       success.style.display = 'block';
     });
   });
+
+  // ── Site map uploads (Supabase Storage, bucket "site-maps") ──
+  var _files = [];
+  var fileInput = document.getElementById('cf-files');
+  var fileList = document.getElementById('cf-file-list');
+  function renderFiles(){
+    fileList.innerHTML = _files.map(function(f,i){
+      return '<div>📄 ' + f.name.replace(/</g,'&lt;') + ' <a href="#" data-i="'+i+'" style="color:#F26310;margin-left:6px">remove</a></div>';
+    }).join('');
+  }
+  fileInput.addEventListener('change', function(){
+    Array.from(fileInput.files).forEach(function(f){
+      if (_files.length >= 5) { alert('You can upload up to 5 files.'); return; }
+      if (f.size > 15*1024*1024) { alert(f.name + ' is over 15 MB.'); return; }
+      _files.push(f);
+    });
+    fileInput.value = ''; renderFiles();
+  });
+  fileList.addEventListener('click', function(e){
+    if (e.target.dataset.i !== undefined) { e.preventDefault(); _files.splice(+e.target.dataset.i,1); renderFiles(); }
+  });
+  function uploadSiteFiles(){
+    if (!_files.length || !window.supabase) return Promise.resolve([]);
+    var sb = window.supabase.createClient('https://chmicqvorgjqlthufgwt.supabase.co','sb_publishable_7W-vHGcu-U60LiTsG_7i5g_7ijIyTOJ');
+    var folder = 'lead_' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '_' + Math.random().toString(36).slice(2));
+    return Promise.all(_files.map(function(f, i){
+      var ext = (f.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g,'');
+      var path = folder + '/' + (i+1) + '.' + ext;
+      return sb.storage.from('site-maps').upload(path, f, { contentType: f.type || undefined })
+        .then(function(r){ return r.error ? null : sb.storage.from('site-maps').getPublicUrl(path).data.publicUrl; })
+        .catch(function(){ return null; });
+    })).then(function(urls){ return urls.filter(Boolean); });
+  }
 
   // Clear error highlight on input
   form.querySelectorAll('.form-input, .form-select').forEach(function(el) {
@@ -1278,5 +1323,6 @@ img { max-width:100%; display:block; }
   });
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </body>
 </html>
